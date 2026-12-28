@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAN MEBEL — Admin Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#11120f;color:#f5f3ed}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#191a16;padding:28px 18px;border-right:1px solid #303128}
+.logo{font-size:22px;font-weight:bold;letter-spacing:2px;margin:0 0 45px 10px}
+.logo span{color:#c2a477}
+.menu a{display:block;color:#aaa;text-decoration:none;padding:15px;margin:6px 0;border-radius:9px;cursor:pointer}
+.menu a:hover,.menu a.active{background:#302d24;color:#d5b785}
+.main{flex:1;padding:35px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.top h1{font-size:27px}
+.top p{color:#999;margin-top:7px}
+.admin{background:#25261f;padding:12px 18px;border-radius:9px;color:#d5b785}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:30px}
+.stat{background:#1b1c18;border:1px solid #303128;padding:23px;border-radius:13px}
+.stat p{color:#999;font-size:13px;margin-bottom:15px}
+.stat h2{font-size:26px}
+.panel{background:#1b1c18;border:1px solid #303128;border-radius:13px;padding:24px;margin-bottom:25px;overflow:auto}
+.panel h2{font-size:19px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid #303128;font-size:13px}
+th{color:#c2a477}
+.status{color:#9ecb9e}
+.btn{border:0;background:#c2a477;color:#151510;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#ddc49d}
+input,select{background:#25261f;border:1px solid #454539;color:white;padding:12px;border-radius:7px;width:100%;margin:7px 0 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.section{display:none}
+.section.active{display:block}
+.empty{color:#999;padding:20px 0}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.layout{display:block}
+.sidebar{width:100%;padding:17px}
+.logo{margin:0 0 15px}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu a{white-space:nowrap;padding:11px}
+.main{padding:20px 14px}
+.top h1{font-size:21px}
+.stats{grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:16px}
+.stat h2{font-size:20px}
+.form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">IAN <span>MEBEL</span></div>
+<nav class="menu">
+<a class="active" onclick="showSection('dashboard',this)">▦ Dashboard</a>
+<a onclick="showSection('products',this)">▣ Mahsulotlar</a>
+<a onclick="showSection('orders',this)">▤ Buyurtmalar</a>
+<a onclick="showSection('customers',this)">♙ Mijozlar</a>
+<a onclick="showSection('settings',this)">⚙ Sozlamalar</a>
+<a href="index.html">↗ Mijozlar sayti</a>
+</nav>
+</aside>
+
+<main class="main">
+<div class="top">
+<div>
+<h1 id="pageTitle">Dashboard</h1>
+<p>IAN MEBEL boshqaruv markazi</p>
+</div>
+<div class="admin">Administrator</div>
+</div>
+
+<section class="section active" id="dashboard">
+<div class="stats">
+<div class="stat"><p>Jami buyurtmalar</p><h2 id="orderCount">0</h2></div>
+<div class="stat"><p>Mahsulotlar</p><h2 id="productCount">0</h2></div>
+<div class="stat"><p>Mijozlar</p><h2 id="customerCount">0</h2></div>
+<div class="stat"><p>Savdo summasi</p><h2 id="sales">0 so'm</h2></div>
+</div>
+<div class="panel">
+<h2>So‘nggi buyurtmalar</h2>
+<div id="recentOrders" class="empty">Hozircha buyurtmalar yo‘q.</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="panel">
+<h2>Yangi mahsulot qo‘shish</h2>
+<form id="productForm">
+<div class="form-grid">
+<div><label>Mahsulot nomi</label><input id="productName" required></div>
+<div><label>Narxi (so‘m)</label><input id="productPrice" type="number" min="1" required></div>
+<div><label>Kategoriya</label><select id="productCategory"><option>Divan</option><option>Kreslo</option><option>Stol</option><option>Stul</option><option>Krovat</option><option>Shkaf</option></select></div>
+<div><label>Rasm URL</label><input id="productImage" type="url" placeholder="https://..."></div>
+</div>
+<button class="btn">Mahsulot qo‘shish</button>
+</form>
+</div>
+<div class="panel"><h2>Mahsulotlar ro‘yxati</h2><div id="productList" class="empty">Mahsulotlar yo‘q.</div></div>
+</section>
+
+<section class="section" id="orders">
+<div class="panel"><h2>Barcha buyurtmalar</h2><div id="allOrders" class="empty">Buyurtmalar yo‘q.</div></div>
+</section>
+
+<section class="section" id="customers">
+<div class="panel"><h2>Mijozlar</h2><div id="allCustomers" class="empty">Mijozlar hozircha yo‘q.</div></div>
+</section>
+
+<section class="section" id="settings">
+<div class="panel">
+<h2>Sayt sozlamalari</h2>
+<p class="empty">Admin panelning dastlabki versiyasi. Backend va xavfsiz kirish keyingi bosqichda ulanadi.</p>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+const getData=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+
+function showSection(id,link){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".menu a").forEach(a=>a.classList.remove("active"));
+link.classList.add("active");
+document.getElementById("pageTitle").textContent=link.textContent.trim();
+refresh();
+}
+
+function formatPrice(value){
+return Number(value).toLocaleString("uz-UZ")+" so'm";
+}
+
+function renderTable(items,type){
+if(!items.length)return '<p class="empty">Ma’lumot mavjud emas.</p>';
+let rows=items.map(item=>{
+if(type==="orders")return <tr><td>${item.name||"Mijoz"}</td><td>${item.product||"-"}</td><td>${formatPrice(item.price||0)}</td><td>${item.status||"Yangi"}</td></tr>;
+if(type==="products")return <tr><td>${item.name}</td><td>${item.category}</td><td>${formatPrice(item.price)}</td></tr>;
+return <tr><td>${item.name||"-"}</td><td>${item.phone||"-"}</td></tr>;
+}).join("");
+let headers=type==="orders"?"<th>Mijoz</th><th>Mahsulot</th><th>Narx</th><th>Holat</th>":type==="products"?"<th>Nomi</th><th>Kategoriya</th><th>Narxi</th>":"<th>Ism</th><th>Telefon</th>";
+return <table><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>;
+}
+
+function refresh(){
+const products=getData("ianProducts");
+const orders=getData("ianOrders");
+const customers=getData("ianCustomers");
+document.getElementById("productCount").textContent=products.length;
+document.getElementById("orderCount").textContent=orders.length;
+document.getElementById("customerCount").textContent=customers.length;
+document.getElementById("sales").textContent=formatPrice(orders.reduce((sum,o)=>sum+Number(o.price||0),0));
+document.getElementById("productList").innerHTML=renderTable(products,"products");
+document.getElementById("allOrders").innerHTML=renderTable(orders,"orders");
+document.getElementById("allCustomers").innerHTML=renderTable(customers,"customers");
+document.getElementById("recentOrders").innerHTML=renderTable(orders.slice(-5).reverse(),"orders");
+}
+
+document.getElementById("productForm").addEventListener("submit",e=>{
+e.preventDefault();
+const products=getData("ianProducts");
+products.push({
+id:Date.now(),
+name:document.getElementById("productName").value,
+price:Number(document.getElementById("productPrice").value),
+category:document.getElementById("productCategory").value,
+image:document.getElementById("productImage").value
+});
+saveData("ianProducts",products);
+e.target.reset();
+refresh();
+alert("Mahsulot qo‘shildi!");
+});
+
+refresh();
+</script>
+</body>
+</html>
