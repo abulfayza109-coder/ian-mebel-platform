@@ -1,3 +1,11 @@
+const SUPABASE_URL = "https://dyguxklmbqtfqgfahijj.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_QOF6HXn0EvFwUwsAwqFQAw_aRWFTz1J";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const products = [
   {
     id: 1,
