@@ -82,6 +82,20 @@ function addToCart(id) {
   if (!product) return;
 
   cart.push(product);
+  async function testSupabaseConnection() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .limit(5);
+
+  if (error) {
+    console.error("Supabase xatosi:", error.message);
+  } else {
+    console.log("Supabase ulandi!", data);
+  }
+}
+
+testSupabaseConnection();
 
   alert(product.name + " savatga qo‘shildi!");
 }
