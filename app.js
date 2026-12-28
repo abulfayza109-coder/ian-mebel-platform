@@ -1,11 +1,11 @@
 const SUPABASE_URL = "https://dyguxklmbqtfqgfahijj.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_QOF6HXn0EvFwUwsAwqFQAw_aRWFTz1J";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
 const products = [
   {
     id: 1,
@@ -26,7 +26,7 @@ const products = [
     name: "Premium Dining Table",
     category: "Stol",
     price: 6500000,
-    image: "https://images.unsplash.com/photo-161 tables dining table?w=900"
+    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900"
   },
   {
     id: 4,
@@ -52,17 +52,26 @@ const products = [
 ];
 
 const productContainer = document.getElementById("products");
+let cart = [];
 
 function formatPrice(price) {
   return new Intl.NumberFormat("uz-UZ").format(price) + " so'm";
 }
 
 function renderProducts() {
-  if (!productContainer) return;
+  if (!productContainer) {
+    console.error("products elementi topilmadi!");
+    return;
+  }
 
   productContainer.innerHTML = products.map(product => 
     <article class="product-card">
-      <img src="${product.image}" alt="${product.name}">
+      <img
+        src="${product.image}"
+        alt="${product.name}"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      >
       <div class="product-info">
         <p>${product.category}</p>
         <h3>${product.name}</h3>
@@ -75,14 +84,15 @@ function renderProducts() {
   ).join("");
 }
 
-let cart = [];
-
 function addToCart(id) {
   const product = products.find(item => item.id === id);
   if (!product) return;
 
   cart.push(product);
-  async function testSupabaseConnection() {
+  alert(product.name + " savatga qo‘shildi!");
+}
+
+async function testSupabaseConnection() {
   const { data, error } = await supabaseClient
     .from("products")
     .select("*")
@@ -95,9 +105,5 @@ function addToCart(id) {
   }
 }
 
-testSupabaseConnection();
-
-  alert(product.name + " savatga qo‘shildi!");
-}
-
 renderProducts();
+testSupabaseConnection();
